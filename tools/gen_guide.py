@@ -371,14 +371,14 @@ def routes_json_sections(rj) -> list:
         f0 = cs[0].get("f") if cs else r.get("from")
         t0 = cs[0].get("t") if cs else r.get("to")
         nst = sum(len(c.get("stops") or []) for c in cs)
-        rows.append([r.get("no"), r.get("type"), r.get("first") if r.get("first") else f0,
-                     r.get("last") if r.get("last") else t0, nst])
-    note = "노선 " + fmt(len(rs)) + "개와 정류장 " + fmt(sum(x[4] for x in rows)) + "곳입니다."
+        rows.append([r.get("no"), r.get("type"), f0, t0,
+                     r.get("first") or "확인 안내", r.get("last") or "확인 안내", nst])
+    note = "노선 " + fmt(len(rs)) + "개와 정류장 " + fmt(sum(x[6] for x in rows)) + "곳입니다. 첫차·막차는 기점 출발 기준입니다."
     if rj.get("updated"):
         note += f" 자료 기준 {rj['updated']}."
     if rj.get("source"):
         note += f" 출처: {rj['source']}."
-    head = ["노선", "종류", "기점", "종점", "정류장"]
+    head = ["노선", "종류", "기점", "종점", "첫차", "막차", "정류장"]
     html = _table(head, rows)
     # 노선별 정류장 순서
     det = ['<h3>노선별 정류장 순서</h3>']
