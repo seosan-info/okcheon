@@ -5777,7 +5777,11 @@ main{padding-top:9px;padding-bottom:30px}
 
     /* ── 2단계: 두 줄 넘침을 한 번에 재고 버튼을 붙인다 ── */
     function decorate(){
- }
+      /* 위치 버튼(#geobtn)은 히어로 아래 줄로 이동 — 검색줄 .georow는 없다 (2026-12-15) */
+      var list = document.getElementById('list');
+      if (!list) return;
+      var cards = list.querySelectorAll('article.card'), pending = [], i, p;
+      for (i = 0; i < cards.length; i++){ try{ slimCard(cards[i], pending); }catch(e){} }
 
       var over = [];
       for (i = 0; i < pending.length; i++){
